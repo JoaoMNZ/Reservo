@@ -24,6 +24,50 @@ The planned backend is a modular monolith using Java 21, Spring Boot and Postgre
 | [Roadmap](docs/roadmap.md) | Release priorities and future possibilities |
 | [Contributing](CONTRIBUTING.md) | How to propose, implement and review changes |
 
+## Getting started
+
+### Prerequisites
+
+- JDK 21
+- Git
+
+### Clone the repository
+
+```bash
+git clone https://github.com/JoaoMNZ/reservo.git
+cd reservo/backend
+```
+
+### Build and test
+
+Windows (PowerShell):
+
+```powershell
+.\mvnw.cmd clean verify
+```
+
+Linux and macOS:
+
+```bash
+./mvnw clean verify
+```
+
+### Run the application
+
+Windows (PowerShell):
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+Linux and macOS:
+
+```bash
+./mvnw spring-boot:run
+```
+
+The application starts at http://localhost:8080 by default.
+
 ## License
 
 Reservo is available under the [MIT License](LICENSE).
