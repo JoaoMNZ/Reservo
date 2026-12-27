@@ -1,18 +1,103 @@
 # Reservo
 
-Reservo is an appointment scheduling platform for independent beauty professionals. A professional shares a booking link so clients can choose a service and reserve a time without creating an account or waiting for a reply.
+Reservo is an appointment scheduling platform for independent beauty professionals. The planned workflow lets a professional share a booking link so clients can choose a service and reserve a time without creating an account or waiting for a reply.
 
-**Status — Planning.** The first release will deliver a REST API. The backend is not yet available to run.
+**Status — In development.** The Spring Boot backend runs locally with PostgreSQL 17. The booking endpoints are still planned. Testcontainers provides an isolated database for tests. Docker Compose runs the persistent database for local development.
 
-## What the API will handle
+## Getting started
 
-- Calculate available times from service duration, working hours, blocked periods and existing appointments.
-- Prevent overlapping bookings even when two clients submit requests simultaneously.
-- Let clients manage one appointment through a private link under the professional’s cancellation and rescheduling policies.
+Install Git, JDK 21 and Docker with the Compose plugin. Start Docker before running either the tests or the application.
 
-## Technical direction
+```bash
+git clone https://github.com/JoaoMNZ/reservo.git
+cd reservo
+```
 
-The planned backend is a modular monolith using Java 21, Spring Boot and PostgreSQL. An Angular web client will follow in a later phase.
+### Build and test
+
+Testcontainers starts an isolated PostgreSQL 17 instance for the integration tests. You can run them immediately after cloning, without a local `.env` file or a running Compose service.
+
+**Windows (PowerShell)**
+
+```powershell
+cd backend
+.\mvnw.cmd clean verify
+cd ..
+```
+
+**Linux, macOS or Git Bash**
+
+```bash
+cd backend
+./mvnw clean verify
+cd ..
+```
+
+### Start the development database
+
+Copy the example file once. If you already have a local `.env`, keep it.
+
+**Windows (PowerShell)**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+**Linux, macOS or Git Bash**
+
+```bash
+cp .env.example .env
+```
+
+Set a nonempty `POSTGRES_PASSWORD` in `.env` before starting PostgreSQL. Keep this file out of Git.
+
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `POSTGRES_DB` | Development database name | `reservo` |
+| `POSTGRES_USER` | Initial PostgreSQL user | `reservo` |
+| `POSTGRES_PASSWORD` | Local database password | Required |
+| `POSTGRES_PORT` | Port on the host machine | `5432` |
+
+If port 5432 is already in use, choose another `POSTGRES_PORT`.
+
+```bash
+docker compose up -d
+```
+
+### Run the backend
+
+Start the application from `backend/` so Spring Boot can find `../.env`.
+
+**Windows (PowerShell)**
+
+```powershell
+cd backend
+.\mvnw.cmd spring-boot:run
+```
+
+**Linux, macOS or Git Bash**
+
+```bash
+cd backend
+./mvnw spring-boot:run
+```
+
+The server listens at [http://localhost:8080](http://localhost:8080) by default.
+
+### Stop local services
+
+Press Ctrl+C to stop Spring Boot. From `backend/`, return to the repository root and stop PostgreSQL.
+
+```bash
+cd ..
+docker compose stop
+```
+
+## Architecture and roadmap
+
+The backend uses Java 21, Spring Boot, Spring Data JPA and PostgreSQL. Flyway manages versioned SQL migrations. Hibernate validates entity mappings against the schema at startup. The planned architecture is a modular monolith, with an Angular client in a later phase.
+
+The first API release will let professionals publish services and working hours. Clients will see times that fit the selected service and manage bookings through private links. The API will prevent overlapping reservations even when requests arrive simultaneously.
 
 ## Documentation
 
@@ -22,51 +107,7 @@ The planned backend is a modular monolith using Java 21, Spring Boot and Postgre
 | [Requirements](docs/requirements.md) | Business rules, acceptance examples and open decisions |
 | [Architecture](docs/architecture.md) | Feature boundaries, data consistency and access control |
 | [Roadmap](docs/roadmap.md) | Release priorities and future possibilities |
-| [Contributing](CONTRIBUTING.md) | How to propose, implement and review changes |
-
-## Getting started
-
-### Prerequisites
-
-- JDK 21
-- Git
-
-### Clone the repository
-
-```bash
-git clone https://github.com/JoaoMNZ/reservo.git
-cd reservo/backend
-```
-
-### Build and test
-
-Windows (PowerShell):
-
-```powershell
-.\mvnw.cmd clean verify
-```
-
-Linux and macOS:
-
-```bash
-./mvnw clean verify
-```
-
-### Run the application
-
-Windows (PowerShell):
-
-```powershell
-.\mvnw.cmd spring-boot:run
-```
-
-Linux and macOS:
-
-```bash
-./mvnw spring-boot:run
-```
-
-The application starts at http://localhost:8080 by default.
+| [Contributing](CONTRIBUTING.md) | Branch names, commits and pull requests |
 
 ## License
 
