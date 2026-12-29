@@ -34,6 +34,6 @@ class ReservoApiApplicationTests {
 	@Test
 	void shouldConnectToPostgreSQLContainer() {
 		String databaseName = jdbcTemplate.queryForObject("SELECT current_database()", String.class);
-		assertEquals("wrong_database", databaseName);
+		assertEquals(db.getDatabaseName(), databaseName);
 	}
 }
