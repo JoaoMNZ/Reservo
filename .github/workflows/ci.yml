@@ -26,14 +26,6 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-
-      - name: Inspect environment
-        run: |
-          pwd
-          ls -la
-          java -version
-          ./backend/mvnw -version
-          docker version
       
       - name: Run Maven build and tests
         working-directory: ./backend
